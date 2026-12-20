@@ -1,0 +1,13 @@
+{
+  "title": "Pirates of the Caribbean: At World's End",
+  "title_id": "425607D1",
+  "version": "0.0.0.1",
+  "discs": {
+    "1": {
+      "media_id": "66DCBB9F",
+      "executables": {
+        "default.xex": "17b19a8cd6635a13e098f2353b378628bec24fa9d5ac704477d0f185b0b960f8"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+template_dir = "templates"
+
+[project]
+name = "potc3"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# C runtime setjmp/longjmp (default.xex 0.0.0.1), found by their register save and restore
+# (std r13,152(r3) / ld r13,152(r7)) before the first run.
+setjmp_address = 0x8249A2B0
+longjmp_address = 0x8249A380
+
+[vector_math]
+vexptefp = "exact"
+
+[functions]
+# Two getters (lis/addi/blr) reached through a vtable. Each follows an adjustor thunk that ends in a
+# branch to the next instruction (addi r3,r3,-N; b +4), so codegen took them for the thunk's tail.
+"0x820FAEB8" = { size = 0xC }
+"0x820FB500" = { size = 0xC }
