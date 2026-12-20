@@ -4,6 +4,8 @@
 
 ReXGlue translates the game's executable. The app reads levels, movies and sound from the player's own disc image. This repository contains the build scripts, host code and patches. Keep the image, generated sources, compiled app, signing material and shader recordings private.
 
+The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all of these ports. On a Mac it was started there twice with Assassin's Creed III in between, at 29.7–30.0 FPS.
+
 ## Contents
 
 [Status](#status) · [How it works](#how-it-works) · [What you need](#what-you-need) · [Build](#build) · [Install and run](#install-and-run) · [Controls](#controls-hud-and-settings) · [Performance](#performance) · [Technical notes](#technical-notes) · [Repository layout](#repository-layout) · [License](#license)
