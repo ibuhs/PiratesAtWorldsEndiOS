@@ -14,6 +14,7 @@ The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all o
 
 | Area | Observed behavior |
 | --- | --- |
+| iPhone Duo | First launch, about 5 minutes: the shader build, the title, a new game with its saves, and play, without a crash |
 | macOS | Language screen, title, menus, a new game with its save, the opening in the prison, and the save loaded after a restart. 34 worlds (the 29 of the game's own mission table and five more) opened with a test command and played by a scripted gamepad, sword fights included, without a crash. The renderer paused and resumed |
 | Disc | The executable's hash verified |
 
@@ -148,7 +149,9 @@ In Settings, **Background shader compilation** takes effect after fully closing 
 
 ## Performance
 
-On an Apple Silicon Mac, muted, the game presents at 30 frames per second, its own cap. In 3.7 minutes of play (the opening in the prison and a second mission), 17 of 22 windows of 300 frames measured 29.7 FPS or more. The other five were between 24.3 and 29.0 FPS: the lowest loaded the second mission, three held a single pause of 0.4 to 1.9 s, and one had 23 frames over 50 ms. The GPU was 5–11% busy and no thread used more than 18% of a core. Metal used up to 2.0 GB in that run, and up to 2.9 GB in the longer recording runs that opened one mission after another.
+On the iPhone Duo, in a first launch of about 5 minutes on a slightly warm phone (thermal state 1 throughout), 23 of 27 windows of 300 frames measured 30.0 FPS, the game's own cap, and the mean was 29.97. The other four were between 29.5 and 29.9 FPS. The longest frame took 201 ms, as new shaders were built, and 4 of 8,100 frames took longer than 50 ms. The GPU was 5–41% busy and the processor used about half a core. Metal used at most 871 MB, with 2.5 GB left before the app's memory limit. Building the stored shaders took 11.8 s on that first launch.
+
+On an Apple Silicon Mac, muted, the game also presents at 30 FPS. In 3.7 minutes of play (the opening in the prison and a second mission), 17 of 22 windows of 300 frames measured 29.7 FPS or more. The other five were between 24.3 and 29.0 FPS: the lowest loaded the second mission, three held a single pause of 0.4 to 1.9 s, and one had 23 frames over 50 ms. The GPU was 5–11% busy and no thread used more than 18% of a core. Metal used up to 2.0 GB in that run, and up to 2.9 GB in the longer recording runs that opened one mission after another.
 
 ## Technical notes
 
@@ -172,7 +175,7 @@ The Direct3D library in the game checks whether the GPU has caught up (`sub_822A
 
 ### Shader compilation
 
-The app merges bundled recordings into its cache and displays **Preparing shaders** while Metal builds stored pipelines. A previously unseen shader can pause the game on first use. The bundled store was recorded on the Mac in all the worlds named above. It holds 378 shaders and 1,358 pipelines. On macOS the store is under `~/Library/Caches/rexgpu-xenos-metal/shaders/shareable/`. Use [the merge tool](tools/merge_shader_store.py) with only this title's recordings. Keep the files private because they contain game code.
+The app merges bundled recordings into its cache and displays **Preparing shaders** while Metal builds stored pipelines. A previously unseen shader can pause the game on first use. The bundled store was recorded on the Mac in all the worlds named above. It holds 378 shaders and 1,358 pipelines; the first session on the phone needed 7 shaders and 50 pipelines more. On macOS the store is under `~/Library/Caches/rexgpu-xenos-metal/shaders/shareable/`. Use [the merge tool](tools/merge_shader_store.py) with only this title's recordings. Keep the files private because they contain game code.
 
 ### Opening any mission
 
